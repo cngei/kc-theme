@@ -52,8 +52,17 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
         return null;
     }
 
+    const showSnowfall = kcContext.pageId === "login.ftl";
+
     return (
-        <div className={`${kcClsx("kcLoginClass")} h-screen w-screen text-white flex flex-col items-center justify-center px-2 py-4`}>
+        <div
+            className={clsx(
+                kcClsx("kcLoginClass"),
+                "h-screen w-screen text-white flex flex-col items-center justify-center px-2 py-4",
+                showSnowfall && "isolate"
+            )}
+        >
+            {showSnowfall && <div aria-hidden="true" className="snowfall pointer-events-none fixed inset-0 -z-10 overflow-hidden" />}
             <div id="kc-header" className={kcClsx("kcHeaderClass")}>
                 <div id="kc-header-wrapper" className={'flex items-center gap-2'}>
                     <img src={logo} alt="logo" className="w-10 h-10" />

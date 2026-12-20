@@ -13,7 +13,7 @@ COPY . .
 RUN npm install && npm run build-keycloak-theme
 
 # Stage 2: Final Keycloak image
-FROM quay.io/keycloak/keycloak:26.2.2
+FROM quay.io/keycloak/keycloak:26.8.3
 
 # Copy the JAR from the build stage
 COPY --from=builder /build/dist_keycloak/keycloak-theme-for-kc-all-other-versions.jar /opt/keycloak/providers/

@@ -6,3 +6,40 @@
 .kcLoginClass {
     background-color: rgb(37, 112, 72);
 }
+
+.snowfall {
+    mask-image: radial-gradient(ellipse 180px 300px, transparent 65%, black);
+}
+
+.snowfall::before,
+.snowfall::after {
+    --tile-height: clamp(360px, 100vw, 560px);
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--tile-height)) -24px 0;
+    background: url("../assets/snowflakes.svg") center / auto var(--tile-height) repeat;
+}
+
+.snowfall::before {
+    --tile-height: clamp(260px, 70vw, 340px);
+    opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .snowfall::before {
+        animation: snowfall 24s linear infinite;
+    }
+
+    .snowfall::after {
+        animation: snowfall 18s linear infinite;
+    }
+}
+
+@keyframes snowfall {
+    50% {
+        transform: translate(24px, calc(var(--tile-height) / 2));
+    }
+    to {
+        transform: translateY(var(--tile-height));
+    }
+}
